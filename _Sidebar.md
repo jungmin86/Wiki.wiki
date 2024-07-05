@@ -8,7 +8,7 @@
 </details>
 
 
-<h1> Lesson </h1>
+<h1> 정리 </h1>
 <details>
 <summary> W1 </summary>
 
