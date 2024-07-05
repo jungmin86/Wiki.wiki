@@ -34,7 +34,7 @@ cur.executemany(insert_query, values)
 
 # Any, All 
 * SQLite에서 지원 X
-* Min(), Max()를 활용해서 구현해야 한다1
+* Min(), Max()를 활용해서 구현해야 한다.
 ### = Any 
 ```python
 query = """
@@ -77,5 +77,16 @@ query = """
       (SELECT MAX(ProductID)
       FROM [Order Details]
       WHERE Quantity = 10));
+"""
+```
+# SELECT INTO
+```python
+query = """
+    SELECT * INTO CustomersBackup2017
+    FROM Customers;
+"""
+
+query = """
+    CREATE TABLE CustomersBackup2017 AS SELECT * FROM Customers;
 """
 ```
