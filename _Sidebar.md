@@ -11,6 +11,6 @@
 <h1> 정리 </h1>
 <details>
 <summary> W1 </summary>
-  <ul> [[SQLite]] </ul>
+  <ul> [[SQLite with Python]] </ul>
 
 </details>
