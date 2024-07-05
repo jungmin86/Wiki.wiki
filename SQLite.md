@@ -1,20 +1,81 @@
-# Pandas 사용하지 않고 데이터프레임 형식으로 출력하기
-`from IPython.display import display, Markdown
+# sqlite3 라이브러리로 DB 연결해서 사용하기
+```python
+# sqlite3 모듈 호출
+import sqlite3
+conn = None
 
-def execute_and_show(cur, query):
-    data = cur.execute(query)
-    md_str_list = []
+# 연결
+try: 
+    conn = sqlite3.connect('northwind.db') # 같은 디렉토리에 있는 northwind.db 불러옴
+    cur = conn.cursor() # 커서로 가리켜서 해당 db 조작 가능
+except sqlite3.Error as e:
+        print(e)
 
-    if data.description is None:
-        return
-    
-    column_names = list(map(lambda column: column[0], data.description))
-    md_str_list.append('|' + '|'.join(column_names) + '|')
-    md_str_list.append('|' + '-|' * len(column_names))
-    for row in data:
-        row = list(map(lambda cell: '' if cell is None else str(cell), row))
-        md_str_list.append('|' + '|'.join(row) + '|')
+# 연결 해제
+conn.close()
+```
+# 쿼리 실행 법
+### 단일 쿼리 요청 보내기
+```python
+query = """
+    INSERT INTO Customers (CustomerID, CompanyName, ContactName, Address, City, PostalCode, Country)
+    VALUES ('CARDI', 'Cardinal', 'Tom B. Erichsen', 'Skagen 21', 'Stavanger', '4006', 'Norway');
+"""
+cur.execute(query)
+```
 
-    md_str = '\n'.join(md_str_list)
-    md = Markdown(md_str)
-    display(md)`
+### 다중 쿼리 요청 보내기
+```python
+logging.info("데이터 삽입/업데이트 시작")
+insert_query = f"INSERT OR REPLACE INTO {table_name} (Country, GDP_USD_billion, Region) VALUES (?, ?, ?);"
+values = df[['country', 'gdp', 'region']].values.tolist() #list로 넘겨줘야 함
+cur.executemany(insert_query, values)
+```
+
+# Any, All 
+* SQLite에서 지원 X
+* Min(), Max()를 활용해서 구현해야 한다1
+### = Any 
+```python
+query = """
+    SELECT ProductName
+    FROM Products
+    WHERE ProductID = ANY
+      (SELECT ProductID
+      FROM OrderDetails
+      WHERE Quantity = 10);
+"""
+
+query = """
+    SELECT ProductName
+    FROM Products
+    WHERE ProductID IN 
+        (SELECT ProductID
+        FROM [Order Details]
+        WHERE Quantity = 10);
+"""
+```
+
+### = All
+```python
+query = """
+    SELECT ProductName
+    FROM Products
+    WHERE ProductID = ALL
+      (SELECT ProductID
+      FROM OrderDetails
+      WHERE Quantity = 10);
+"""
+query = """
+    SELECT ProductName
+    FROM Products
+    WHERE (ProductID =
+      (SELECT MIN(ProductID)
+      FROM [Order Details]
+      WHERE Quantity = 10))
+      AND (ProductID = 
+      (SELECT MAX(ProductID)
+      FROM [Order Details]
+      WHERE Quantity = 10));
+"""
+```
