@@ -1,6 +1,13 @@
 <h1> 회고 </h1>
-<h3> W1 </h3>
+<details>
+<summary> W1 </summary>
+</details>
   <ul> [[0701 회고]] </ul>
   <ul> [[0702 회고]] </ul>
   <ul> [[0703 회고]] </ul>
   <ul> [[0704 회고]] </ul>
+
+<h1> Lesson </h1>
+<details>
+<summary> W1 </summary>
+</details>
