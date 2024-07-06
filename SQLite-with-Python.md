@@ -1,3 +1,7 @@
+# 개요
+- SQLite : 기본적으로 MySQL, PostgreSQL 등과 같은 문법을 지원한다.
+- 그래서 미션을 진행하면서 SQLite에서는 지원하지 않는 내용들에 대해서 정리했다.
+- 또한, 데이터 엔지니어링을 공부하고 있는 만큼 Python 코드 내에서 SQLite를 활용하는 법을 익혔다.
 # sqlite3 라이브러리로 DB 연결해서 사용하기
 ```python
 # sqlite3 모듈 호출
@@ -14,7 +18,7 @@ except sqlite3.Error as e:
 # 연결 해제
 conn.close()
 ```
-# 쿼리 실행 법
+# 쿼리 실행법
 ### 단일 쿼리 요청 보내기
 ```python
 query = """
