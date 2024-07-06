@@ -111,6 +111,8 @@ query = """
 ```
 # Stored Procedures
 * 사용자 정의 함수
+- 파이썬 함수로 파라미터를 받아서 쿼리를 생성한 후에,
+  - 해당 쿼리를 execute()
 ```python
 # 지원하지 않는 문법
 query = """
@@ -121,8 +123,6 @@ query = """
     EXEC SelectAllCustomers @City = 'London';
 """
 # 지원하는 문법으로 변환
-- 파이썬 함수로 파라미터를 받아서 쿼리를 생성한 후에,
-  - 해당 쿼리를 execute()
 def SelectAllCustomers(City):
     query = f"""
         SELECT * FROM Customers WHERE City = '{City}'
