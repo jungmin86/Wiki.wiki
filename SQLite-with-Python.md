@@ -136,3 +136,24 @@ rows = cur.fetchall()
 for row in rows:
     print(row)
 ```
+```python
+query = """
+    CREATE PROCEDURE SelectAllCustomers @City nvarchar(30), @PostalCode nvarchar(10)
+    AS
+    SELECT * FROM Customers WHERE City = @City AND PostalCode = @PostalCode
+    GO;
+    EXEC SelectAllCustomers @City = 'London', @PostalCode = 'WA1 1DP';
+"""
+def SelectAllCustomers(City, PostalCode):
+    query = f"""
+        SELECT * FROM Customers WHERE City = '{City}' and PostalCode = '{PostalCode}'
+    """
+    return query
+
+query = SelectAllCustomers("London", "WA1 1DP")
+
+cur.execute(query)
+rows = cur.fetchall()
+for row in rows:
+    print(row)
+```
