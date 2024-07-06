@@ -12,6 +12,7 @@ https://en.wikipedia.org/wiki/List_of_countries_by_GDP_%28nominal%29
 - Region 정보 (내가 찾은 정보)
 https://en.wikipedia.org/wiki/List_of_countries_and_territories_by_the_United_Nations_geoscheme
 <img width="1053" alt="스크린샷 2024-07-06 오후 4 05 37" src="https://github.com/jungmin86/Wiki/assets/109678620/00e60408-ce5e-4be4-be18-5846f4451db6">
+
 # Extract
 - GDP 정보를 긁어온다. (웹 스크래핑 - BeautifulSoup 활용) -> df_gdp
 
