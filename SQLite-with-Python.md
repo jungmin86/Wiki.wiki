@@ -84,6 +84,9 @@ query = """
 """
 ```
 # SELECT INTO
+- 다른 테이블의 내용을 새로운 테이블에 집어넣는다.
+- SQLite에서는 지원하지 않아서, 새로운 테이블을 생성하면서 AS 키워드를 통해 내용을 '복붙'한다.
+### 테이블을 동일 DB의 다른 테이블로 복사
 ```python
 query = """
     SELECT * INTO CustomersBackup2017
@@ -93,4 +96,43 @@ query = """
 query = """
     CREATE TABLE CustomersBackup2017 AS SELECT * FROM Customers;
 """
+```
+### 테이블을 외부 DB의 다른 테이블로 복사
+```python
+query = """
+    SELECT * INTO CustomersBackup2018 IN 'Backup.mdb'
+    FROM Customers;
+"""
+query = """
+    ATTACH DATABASE 'northwind_original.db' AS external_db;
+    CREATE TABLE CustomersBackup2018 AS SELECT * FROM external_db.Customers;
+    DETACH DATABASE external_db;
+"""
+```
+# Stored Procedures
+* 사용자 정의 함수
+```python
+# 지원하지 않는 문법
+query = """
+    CREATE PROCEDURE SelectAllCustomers
+    AS
+    SELECT * FROM Customers
+    GO;
+    EXEC SelectAllCustomers @City = 'London';
+"""
+# 지원하는 문법으로 변환
+- 파이썬 함수로 파라미터를 받아서 쿼리를 생성한 후에,
+  - 해당 쿼리를 execute()
+def SelectAllCustomers(City):
+    query = f"""
+        SELECT * FROM Customers WHERE City = '{City}'
+    """
+    return query
+
+query = SelectAllCustomers("London")
+
+cur.execute(query)
+rows = cur.fetchall()
+for row in rows:
+    print(row)
 ```
