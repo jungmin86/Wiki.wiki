@@ -1,18 +1,22 @@
 <h1> 회고 </h1>
 <details>
 <summary> W1 </summary>
-  <ul> [[0701 회고]] </ul>
-  <ul> [[0702 회고]] </ul>
-  <ul> [[0703 회고]] </ul>
-  <ul> [[0704 회고]] </ul>
-  <ul> [[0705 회고]] </ul>
+<ul>
+  <li> [[0701 회고]] </li>
+  <li> [[0702 회고]] </li>
+  <li> [[0703 회고]] </li>
+  <li> [[0704 회고]] </li>
+  <li> [[0705 회고]] </li>
+</ul>
 </details>
 
 
 <h1> 정리 </h1>
 <details>
 <summary> W1 </summary>
-  <ul> [[SQLite with Python]] </ul>
-  <ul> [[Pandas & Matplotlib]] </ul>
-  <ul> [[ETL Process]] </ul>
+<ul>
+  <li> [[SQLite with Python]] </li>
+  <li> [[Pandas & Matplotlib]] </li>
+  <li> [[ETL Process]] </li>
+</ul>
 </details>
