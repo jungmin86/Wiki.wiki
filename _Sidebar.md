@@ -9,6 +9,12 @@
   <li> [[0705 회고]] </li>
 </ul>
 </details>
+<details>
+<summary> W2 </summary>
+<ul>
+  <li> [[0708 회고]] </li>
+</ul>
+</details>
 
 
 <h1> 정리 </h1>
@@ -18,5 +24,11 @@
   <li> [[SQLite with Python]] </li>
   <li> [[Pandas & Matplotlib]] </li>
   <li> [[ETL Process]] </li>
+</ul>
+</details>
+<details>
+<summary> W2 </summary>
+<ul>
+
 </ul>
 </details>
